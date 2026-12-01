@@ -41,6 +41,10 @@ def main() -> None:
     if len(index_rows) < config["max_treatments"]:
         config["max_treatments"] = len(index_rows)
 
+    if config['max_treatments'] == 0:
+        logging.info("No loans to transfer from IZ to IZ")
+        return
+
     for i in index_rows:
         nb_treatments += 1
         if pd.notnull(process_monitor.df.at[i, "Item_id_s"]):
